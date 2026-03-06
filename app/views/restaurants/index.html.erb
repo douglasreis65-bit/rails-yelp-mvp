@@ -1,0 +1,28 @@
+<div class="position-relative text-center mb-4">
+  <h1>Lista de Restaurantes</h1>
+
+</div>
+
+<div class="container">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-5 g-3">
+    <% @restaurants.each do |restaurant| %>
+      <div class="col">
+        <div class="card h-100 text-center">
+
+          <img src="<%= restaurant.image_url %>" class="card-img-top" alt="<%= restaurant.name %>">
+
+          <div class="card-body">
+            <h5 class="card-title"><%= restaurant.name.capitalize %></h5>
+
+            <p class="card-text">
+              Categoria: <strong><%= restaurant.category.capitalize %></strong>
+            </p>
+
+            <%= link_to "Saiba mais", restaurant_path(restaurant), class: "btn btn-primary" %>
+
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

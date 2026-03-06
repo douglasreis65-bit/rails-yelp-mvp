@@ -1,0 +1,50 @@
+<h1>Detalhes</h1>
+
+<div class="card" style="width: 18rem; display: inline-block; margin: 10px;">
+  <img src="<%= @restaurant.image_url %>" class="card-img-top" alt="<%= @restaurant.name %>">
+
+  <div class="card-body">
+    <h2 class="card-title"><%= @restaurant.name.capitalize %></h2>
+
+    <p class="card-text">
+      Categoria: <strong><%= @restaurant.category.capitalize %></strong><br>
+    </p>
+
+    <p class="card-text">
+      Endereço: <strong><%= @restaurant.address.capitalize %></strong><br>
+    </p>
+
+    <p class="card-text">
+      Telefone: <strong><%= @restaurant.phone_number %></strong><br>
+    </p>
+  </div>
+</div>
+
+<p>
+  <a href="/restaurants" class="btn btn-primary">Voltar</a>
+</p>
+
+<h2>Reviews</h2>
+<% @restaurant.reviews.each do |review| %>
+  <div class="card mb-2">
+    <div class="card-body">
+      <strong>Avaliação:</strong> <%= review.rating %> / 5<br>
+      <%= review.content %>
+    </div>
+  </div>
+<% end %>
+
+<hr>
+
+<h2>Adicionar uma Review</h2>
+<%= form_with(model: [@restaurant, @restaurant.reviews.new]) do |f| %>
+  <div class="mb-3">
+    <%= f.label :rating, "Avaliação Geral" %>
+    <%= f.select :rating, (0..5).to_a, { prompt: "Selecione uma nota" }, { class: "form-control", required: true } %>
+  </div>
+  <div class="mb-3">
+    <%= f.label :content %>
+    <%= f.text_area :content, class: "form-control" %>
+  </div>
+  <%= f.submit "Enviar Review", class: "btn btn-primary" %>
+<% end %>
